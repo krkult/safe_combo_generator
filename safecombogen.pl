@@ -34,7 +34,7 @@ for(my $i = $num_combinations; $i > 0; $i--){
 
     while(!$second){
 	my $x = $minimum + int(rand($maximum - $minimum));
-	next if ($first == $x); ## Prevents  a repeat number in the combination.
+	next if ($first == $x); ## Prevents number repetion within the combination.
 	$second = $x;
     }  
 
@@ -58,18 +58,22 @@ for(my $i = $num_combinations; $i > 0; $i--){
 ###################
 ##  Subroutines  ##
 ###################
+## The subs below test for specific undesireable combination number situations
+## Testing for Ascending combination sequences
 sub ascending{	
 	my ($f,$s,$t) = @_;
 	if( $f < $s){
 		print "Ascending - " if($s < $t);
 	}
 }
+## Testing for Decending combination sequences
 sub descending{
 	my  ($f,$s,$t) = @_;
 	if( $f > $s){
 		print "Descending - " if($s > $t);
 	}
 }
+## Test for matching end digits
 sub same_end_digits{
 	my ($f,$s,$t) = @_;
 	my ($df,$ds,$dt) = undef;
@@ -92,26 +96,27 @@ sub same_end_digits{
 	if( ($df == $ds) || ($ds == $dt) ){
 		$count++;
 	}
-	print "Matching end digits - " if($count > 0)
+#	print "Matching end digits - " if($count > 0)
 }
+## Test for combination digits within 10 of each other
 sub too_close{
 	my ($f,$s,$t) = @_;
 	my $rslt = undef;
 	if ($f > $s){
 		$rslt = $f - $s;
-		print "Numbers are within 10 - " if($rslt < 10);
+#		print "Numbers are within 10 - " if($rslt < 10);
 		return;
 	}elsif($f < $s){
 		$rslt = $s - $f;
-		print "Numbers are within 10 - " if($rslt < 10);
+#		print "Numbers are within 10 - " if($rslt < 10);
 		return;
 	}elsif($s > $t){
 		$rslt = $s - $t;
-		print "Numbers are within 10 - " if($rslt < 10);
+#		print "Numbers are within 10 - " if($rslt < 10);
 		return;
 	}elsif($s < $t){
 		$rslt = $t - $s;
-		print "Numbers are within 10 - " if($rslt < 10);
+#		print "Numbers are within 10 - " if($rslt < 10);
 		return;
 	}else{
 		return;
